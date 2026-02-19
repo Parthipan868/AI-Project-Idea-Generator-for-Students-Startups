@@ -1,0 +1,389 @@
+/* Base Styles */
+:root {
+  --primary: #4dffc3;
+  --primary-light: #78ffd6;
+  --primary-dark: #22c1c3;
+  --background: #0a0a0a;
+  --card-bg: rgba(20, 20, 20, 0.7);
+  --text: #ffffff;
+  --text-light: rgba(255, 255, 255, 0.8);
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Animated Background */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+}
+
+/* Grid Pattern */
+.grid-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(77, 255, 195, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 255, 195, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.5;
+  animation: gridMove 120s linear infinite;
+}
+
+/* Animated Dots */
+.dots-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.4;
+  animation: float 25s infinite ease-in-out;
+  will-change: transform;
+}
+
+/* Floating Shapes */
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.1;
+  animation: float 30s infinite ease-in-out;
+  will-change: transform;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: var(--primary);
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+  animation-duration: 30s;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--primary-light);
+  bottom: 10%;
+  right: 10%;
+  animation-delay: -10s;
+  animation-duration: 35s;
+}
+
+.shape-3 {
+  width: 200px;
+  height: 200px;
+  background: var(--primary-dark);
+  top: 50%;
+  right: 20%;
+  animation-delay: -15s;
+  animation-duration: 40s;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% { 
+    transform: translate(20px, 20px) rotate(5deg);
+  }
+  50% { 
+    transform: translate(0, 40px) rotate(0deg);
+  }
+  75% { 
+    transform: translate(-20px, 20px) rotate(-5deg);
+  }
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 60px 60px;
+  }
+}
+
+/* Glow Effects */
+.glow {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 50%, rgba(77, 255, 195, 0.05), transparent 50%);
+  animation: glowPulse 15s infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+/* Dot positions */
+.dot:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; animation-duration: 20s; }
+.dot:nth-child(2) { top: 20%; left: 80%; animation-delay: -2s; animation-duration: 22s; }
+.dot:nth-child(3) { top: 30%; left: 30%; animation-delay: -4s; animation-duration: 24s; }
+.dot:nth-child(4) { top: 50%; left: 70%; animation-delay: -6s; animation-duration: 26s; }
+.dot:nth-child(5) { top: 40%; left: 20%; animation-delay: -8s; animation-duration: 28s; }
+.dot:nth-child(6) { top: 60%; left: 20%; animation-delay: -10s; animation-duration: 30s; }
+.dot:nth-child(7) { top: 70%; left: 60%; animation-delay: -12s; animation-duration: 32s; }
+.dot:nth-child(8) { top: 80%; left: 30%; animation-delay: -14s; animation-duration: 34s; }
+
+/* App Layout */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background);
+  position: relative;
+  z-index: 1;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 100px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  text-align: center;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.05em;
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: var(--text-light);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 5rem;
+  line-height: 1.6;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.feature-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid rgba(77, 255, 195, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px) translateZ(0);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+  border-color: rgba(77, 255, 195, 0.2);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.8rem;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(77, 255, 195, 0.1) 0%, rgba(120, 255, 214, 0.15) 100%);
+  border-radius: 25%;
+  color: var(--primary);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(77, 255, 195, 0.1);
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1) rotate(5deg);
+  background: linear-gradient(135deg, rgba(77, 255, 195, 0.15) 0%, rgba(120, 255, 214, 0.2) 100%);
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.feature-card p {
+  color: var(--text-light);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 300px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 3rem;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+    max-width: 600px;
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 80px 16px 40px;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 3.5rem;
+    max-width: 500px;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .feature-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-10px) translateX(5px); }
+}
+
+.feature-card {
+  animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3) { animation-delay: 0.3s; }
+.feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Glow effects */
+.app::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  background: radial-gradient(circle at 50% 50%, rgba(77, 255, 195, 0.05), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
